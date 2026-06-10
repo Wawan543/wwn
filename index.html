@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Classroom Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    <button class="hamburger" onclick="toggleMenu()" id="menuBtn">☰</button>
+    <h2>Smart Classroom</h2>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+
+    <h3>MENU KELAS</h3>
+    <div class="menu" onclick="switchClass(1)">Kelas 1</div>
+    <div class="menu" onclick="switchClass(2)">Kelas 2</div>
+
+    <hr>
+
+    <h3>LOGIN</h3>
+    <div class="menu" onclick="openLogin()">Login Siswa</div>
+
+</div>
+
+<!-- CONTENT -->
+<div class="content" id="content">
+
+    <h2 id="title">Kelas 1</h2>
+
+    <div class="grid">
+
+        <div class="card glass">
+            <h3>Total Online</h3>
+            <h1 id="onlineCount" class="counter">0</h1>
+        </div>
+
+        <div class="card glass">
+            <h3>Suhu Ruang</h3>
+            <div class="temp-circle" id="tempBox">
+                <span id="temp" class="temp-value">28°C</span>
+            </div>
+        </div>
+
+        <div class="card glass">
+            <h3>Sensor Asap</h3>
+            <div id="smokeContainer" class="smoke-sensor">
+                <h2 id="smoke" class="smoke-status">AMAN</h2>
+                <div id="smokeIndicator" class="smoke-indicator"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card mt glass">
+        <h3>Siswa Online</h3>
+        <div id="list"></div>
+    </div>
+
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+    <div class="modal-box">
+        <h2>Login Siswa</h2>
+
+        <input id="name" placeholder="Nama">
+        <input id="pin" placeholder="PIN" type="password">
+        <input id="targetClass" placeholder="Kelas (1 / 2)">
+
+        <button onclick="login()">Login</button>
+        <button onclick="logout()">Logout</button>
+        <button onclick="closeLogin()">Tutup</button>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
